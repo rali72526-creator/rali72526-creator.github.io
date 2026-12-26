@@ -1,35 +1,1084 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rana Ali</title>
-<meta name="description" content="Rana Ali">
-<meta name="robots" content="index, follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Rana Ali — Websites, Automation, Design &amp; Business Systems</title>
+<link rel="canonical" href="https://rali72526-creator.github.io/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Rana Muhammad Usman Ali">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Rana Ali">
-<meta property="og:description" content="Rana Ali">
-<meta property="og:image" content="rana-ali.jpg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Rana Ali",
-  "image": "rana-ali.jpg"
-}
-</script>
+<meta property="og:title" content="Rana Ali — Rana Usman Ali">
+<meta property="og:description" content="Official website of Rana Ali (Rana Usman Ali, Rana Muhammad Usman Ali), Sadiqabad, Punjab, Pakistan.">
+<meta property="og:url" content="https://rali72526-creator.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Rana Ali","alternateName":["Rana Usman Ali","Rana Muhammad Usman Ali"],"url":"https://rali72526-creator.github.io/","address":{"@type":"PostalAddress","addressLocality":"Sadiqabad","addressRegion":"Punjab","addressCountry":"PK"}}}</script>
+
+<meta name="description" content="Rana Ali — websites, WhatsApp automation, e-commerce, point of sale, brand design, video and Urdu content. Sadiqabad, Punjab, Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: Georgia, 'Times New Roman', serif; background:#0d1512; color:#f2ede3; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 16px; }
-  .card { text-align:center; }
-  img.photo { width:min(78vw, 420px); height:auto; border-radius:18px; border:4px solid #c9a227; box-shadow:0 18px 50px rgba(0,0,0,.55); }
-  h1 { font-size:52px; letter-spacing:1px; margin-top:26px; color:#f5d76e; }
+:root{
+ --paper:#f4efe5;--paper2:#ece3d2;--ink:#16110b;--ink2:#221a11;--muted:#6d6152;--faint:#9a8c76;
+ --wine:#5e1c1e;--wine2:#7d2a2c;--brass:#a97c3f;--brass2:#d9b878;--brass3:#e9d3a1;
+ --line:rgba(22,17,11,.16);--lineD:rgba(244,239,229,.18);
+ --display:"Marcellus",serif;--sans:"Manrope",system-ui,sans-serif;--quote:"Cormorant Garamond",serif;
+ --ease:cubic-bezier(.22,1,.36,1);--ease2:cubic-bezier(.76,0,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:clip;max-width:100vw;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--wine);color:var(--paper)}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--paper2)}::-webkit-scrollbar-thumb{background:#b49b72;border-radius:99px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:220;background:linear-gradient(90deg,var(--wine),var(--brass),var(--brass2))}
+#cursor{position:fixed;z-index:230;width:36px;height:36px;border:1px solid rgba(169,124,63,.95);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s,opacity .3s;opacity:0}
+#cursor::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:var(--brass);transform:translate(-50%,-50%)}
+#cursor.big{width:78px;height:78px;background:rgba(169,124,63,.13)}
+@media(hover:none){#cursor{display:none}}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:400;background:radial-gradient(90% 90% at 50% 38%,#2a0f10,var(--ink) 72%);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:transform .8s var(--ease2);animation:loaderSafe .7s ease 3.8s forwards}
+#loader.done{transform:translateY(-101%)}
+@keyframes loaderSafe{to{opacity:0;visibility:hidden}}
+#loader .lname{font-family:var(--display);letter-spacing:.6em;text-indent:.6em;font-size:clamp(15px,3vw,21px);animation:rise 1s .12s var(--ease) both}
+#loader .lsub{font-size:10px;font-weight:800;letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;color:var(--brass2);animation:rise 1s .22s var(--ease) both}
+#loader .lbar{width:min(300px,62vw);height:1px;background:rgba(244,239,229,.2);overflow:hidden}
+#loader .lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine2),var(--brass2));transition:width .2s}
+#loader .lnum{font-size:11px;letter-spacing:.42em;color:#b7a98f}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* rotating 3D cube logo */
+.cubeWrap{width:52px;height:52px;flex:none;display:grid;place-items:center;perspective:460px;position:relative}
+.cubeWrap::after{content:"";position:absolute;inset:2px;border:1px dashed rgba(169,124,63,.55);border-radius:50%;animation:sealSpin 18s linear infinite}
+@keyframes sealSpin{to{transform:rotate(360deg)}}
+.cube{position:relative;width:34px;height:34px;transform-style:preserve-3d;animation:cubeSpin 11s linear infinite}
+.logo:hover .cube,#loader .cube{animation-duration:3.2s}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-size:13px;letter-spacing:.04em;color:var(--paper);background:linear-gradient(150deg,rgba(169,124,63,.92),rgba(94,28,30,.96) 72%);border:1px solid rgba(233,211,161,.9);border-radius:7px;backface-visibility:hidden;box-shadow:inset 0 0 14px rgba(0,0,0,.35)}
+.cube i b{color:var(--brass3);font-weight:400}
+.cube .f1{transform:translateZ(17px)}.cube .f2{transform:rotateY(90deg) translateZ(17px)}
+.cube .f3{transform:rotateY(180deg) translateZ(17px)}.cube .f4{transform:rotateY(-90deg) translateZ(17px)}
+.cube .f5{transform:rotateX(90deg) translateZ(17px)}.cube .f6{transform:rotateX(-90deg) translateZ(17px)}
+@keyframes cubeSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+#loader .cubeWrap{width:84px;height:84px;animation:rise 1s var(--ease) both}
+#loader .cube{width:54px;height:54px}
+#loader .cube i{font-size:20px;border-radius:10px}
+#loader .cube .f1{transform:translateZ(27px)}#loader .cube .f2{transform:rotateY(90deg) translateZ(27px)}
+#loader .cube .f3{transform:rotateY(180deg) translateZ(27px)}#loader .cube .f4{transform:rotateY(-90deg) translateZ(27px)}
+#loader .cube .f5{transform:rotateX(90deg) translateZ(27px)}#loader .cube .f6{transform:rotateX(-90deg) translateZ(27px)}
+
+/* page transition */
+#wipe{position:fixed;inset:0;z-index:390;pointer-events:none;display:flex}
+#wipe i{flex:1;background:linear-gradient(180deg,#2a0f10,var(--wine) 55%,#3d1214);transform:scaleY(0);transform-origin:top}
+#wipe .wname{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:clamp(38px,8vw,96px);letter-spacing:.3em;text-indent:.3em;color:var(--paper);opacity:0;text-shadow:4px 4px 0 rgba(169,124,63,.45),9px 9px 0 rgba(169,124,63,.22)}
+#wipe .wname em{font-style:normal;color:var(--brass2)}
+#wipe.go i{animation:wipeIn .55s var(--ease2) forwards}
+#wipe.go i:nth-child(2){animation-delay:.06s}#wipe.go i:nth-child(3){animation-delay:.12s}#wipe.go i:nth-child(4){animation-delay:.18s}
+#wipe.go .wname{animation:wname 1.25s ease forwards}
+#wipe.out i{transform-origin:bottom;animation:wipeOut .6s var(--ease2) forwards}
+#wipe.out i:nth-child(2){animation-delay:.06s}#wipe.out i:nth-child(3){animation-delay:.12s}#wipe.out i:nth-child(4){animation-delay:.18s}
+@keyframes wipeIn{to{transform:scaleY(1)}}
+@keyframes wipeOut{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes wname{0%,100%{opacity:0;transform:translateY(16px)}30%,70%{opacity:1;transform:none}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:160;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px clamp(18px,4vw,52px);color:var(--paper);transition:.45s}
+header.solid{background:rgba(244,239,229,.9);backdrop-filter:blur(18px);color:var(--ink);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px;box-shadow:0 18px 44px rgba(22,17,11,.12)}
+.logo{display:flex;align-items:center;gap:14px;text-align:left;min-height:52px}
+.logo b{font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:.36em;display:block;line-height:1.15}
+.logo small{font-size:9px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;opacity:.75}
+nav.desk{display:flex;gap:clamp(14px,2.4vw,34px);align-items:center}
+nav.desk button{position:relative;padding:10px 2px;font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;opacity:.8;transition:.3s;min-height:44px}
+nav.desk button::after{content:"";position:absolute;left:0;bottom:4px;height:2px;width:100%;background:linear-gradient(90deg,var(--brass),var(--wine2));transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav.desk button:hover,nav.desk button.on{opacity:1}
+nav.desk button:hover::after,nav.desk button.on::after{transform:scaleX(1);transform-origin:left}
+.clock{font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;text-align:right;line-height:1.9;opacity:.9}
+.clock b{color:var(--brass2)}
+header.solid .clock b{color:var(--wine)}
+#burger{display:none;width:52px;height:52px;border:1px solid currentColor;border-radius:50%;place-items:center;flex:none}
+#burger span{display:block;width:20px;height:2px;background:currentColor;margin:3.5px auto;transition:.4s}
+#burger.open span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+#burger.open span:nth-child(2){opacity:0}
+#burger.open span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:155;background:linear-gradient(160deg,#1c0d0e,var(--wine) 135%);color:var(--paper);display:flex;flex-direction:column;justify-content:center;padding:104px clamp(24px,8vw,80px) 56px;clip-path:circle(0% at calc(100% - 46px) 46px);transition:clip-path .85s var(--ease2),visibility 0s .85s;pointer-events:none;visibility:hidden}
+#menu.open{clip-path:circle(150% at calc(100% - 46px) 46px);pointer-events:auto;visibility:visible;transition:clip-path .85s var(--ease2),visibility 0s}
+#menu[hidden]{display:none}
+#menu button{display:flex;align-items:baseline;gap:20px;text-align:left;padding:9px 0;border-bottom:1px solid var(--lineD);font-family:var(--display);font-size:clamp(30px,8vw,52px);letter-spacing:.1em;transform:translateY(24px);transition:.6s;color:var(--paper)}
+#menu.open button{transform:none}
+#menu button small{font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.35em;color:var(--brass2)}
+#menu button.on{color:var(--brass2)}
+#menu .mfoot{margin-top:28px;color:#d8c9ae;font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase}
+
+/* shared */
+main{position:relative;z-index:2}
+.page{display:none}.page.on{display:block}
+.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(20px,4.5vw,60px)}
+.kicker{display:flex;align-items:center;gap:16px;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.44em;text-transform:uppercase;color:var(--wine)}
+.kicker::before{content:"";width:46px;height:2px;background:linear-gradient(90deg,var(--brass),var(--wine2));box-shadow:3px 3px 0 rgba(169,124,63,.3)}
+.kicker.light{color:var(--brass2)}
+.kicker.center{justify-content:center}.kicker.center::after{content:"";width:46px;height:2px;background:linear-gradient(90deg,var(--wine2),var(--brass))}
+h2.title{font-family:var(--display);font-weight:400;font-size:clamp(42px,6.6vw,88px);line-height:1.06;margin:22px 0 20px;text-shadow:2px 2px 0 rgba(169,124,63,.22),5px 5px 0 rgba(94,28,30,.1)}
+h2.title em{font-family:var(--quote);font-style:italic;color:var(--wine)}
+.lead{color:var(--muted);font-size:clamp(16px,1.7vw,18.5px);line-height:1.85;max-width:62ch}
+.lead b{color:var(--ink)}
+section.block{padding:clamp(84px,11vw,150px) 0;position:relative}
+.dark{background:radial-gradient(110% 130% at 85% 0%,rgba(94,28,30,.55),transparent 55%),var(--ink);color:var(--paper)}
+.dark .lead{color:#c4b69c}.dark .lead b{color:var(--paper)}
+.dark h2.title{text-shadow:2px 2px 0 rgba(169,124,63,.35),5px 5px 0 rgba(94,28,30,.35)}
+.dark h2.title em{color:var(--brass2)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:58px;padding:17px 34px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;overflow:hidden;transition:.4s;will-change:transform;z-index:1}
+.btn .arr{transition:transform .4s}.btn:hover .arr{transform:translateX(6px)}
+.btn.solid{background:linear-gradient(120deg,var(--wine),var(--wine2));color:var(--paper);box-shadow:0 6px 0 #380e10,0 12px 0 rgba(169,124,63,.35),0 30px 54px rgba(94,28,30,.38)}
+.btn.solid:active{transform:translateY(5px);box-shadow:0 1px 0 #380e10,0 18px 40px rgba(94,28,30,.38)}
+.btn.brass{background:linear-gradient(120deg,#8f652c,var(--brass) 50%,#e3c384);color:#1d1204;box-shadow:0 6px 0 #6d4c1e,0 12px 0 rgba(94,28,30,.28),0 30px 54px rgba(169,124,63,.38)}
+.btn.brass:active{transform:translateY(5px);box-shadow:0 1px 0 #6d4c1e,0 18px 40px rgba(169,124,63,.38)}
+.btn.ghost{border:1px solid rgba(244,239,229,.55);color:var(--paper);background:rgba(22,17,11,.25);backdrop-filter:blur(8px);box-shadow:5px 5px 0 rgba(217,184,120,.22),10px 10px 0 rgba(217,184,120,.1)}
+.btn.ghost::before{content:"";position:absolute;inset:0;background:var(--paper);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease2);z-index:-1}
+.btn.ghost:hover{color:var(--ink)}.btn.ghost:hover::before{transform:scaleY(1)}
+.btn.ghostD{border:1px solid var(--line);color:var(--ink);box-shadow:5px 5px 0 rgba(169,124,63,.18),10px 10px 0 rgba(94,28,30,.08)}
+.btn.ghostD::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease2);z-index:-1}
+.btn.ghostD:hover{color:var(--paper)}.btn.ghostD:hover::before{transform:scaleY(1)}
+.reveal{opacity:0;transform:translateY(44px);transition:opacity 1s ease,transform 1.1s var(--ease);animation:revealSafe .9s ease 1.5s forwards}
+@keyframes revealSafe{to{opacity:1;transform:none}}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+.mask{display:block;overflow:hidden;padding-bottom:.18em;margin-bottom:-.18em}
+.mask>span{display:block;transform:translateY(112%);transition:transform 1.2s var(--ease)}
+.in .mask>span,.mask.in>span{transform:none}
+.tilt3d{transition:transform .38s var(--ease),border-color .45s;transform-style:preserve-3d}
+.bigOutline{font-family:var(--display);font-size:clamp(58px,10.5vw,164px);line-height:1.05;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1.5px rgba(94,28,30,.4);white-space:nowrap;text-align:center;user-select:none;overflow:hidden;max-width:100%;text-shadow:5px 5px 0 rgba(169,124,63,.14),11px 11px 0 rgba(94,28,30,.07)}
+.dark .bigOutline{-webkit-text-stroke:1.5px rgba(217,184,120,.45)}
+.layerName{position:relative;display:block}
+.layerName .echo{position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:1.5px rgba(217,184,120,.65);transform:translate(calc(11px + var(--hx,0)*15px),calc(11px + var(--hy,0)*10px));transition:transform .45s var(--ease);z-index:-1;pointer-events:none;white-space:nowrap}
+.layerName .echo2{position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:1px rgba(125,42,44,.75);transform:translate(calc(22px + var(--hx,0)*28px),calc(22px + var(--hy,0)*19px));transition:transform .45s var(--ease);z-index:-2;pointer-events:none;white-space:nowrap}
+.stackWrap{position:relative}
+.stackWrap::before,.stackWrap::after{content:"";position:absolute;inset:0;border-radius:8px;border:1px solid rgba(169,124,63,.65);pointer-events:none}
+.stackWrap::before{transform:translate(15px,15px);opacity:.75;box-shadow:15px 15px 44px rgba(94,28,30,.22)}
+.stackWrap::after{transform:translate(30px,30px);opacity:.38}
 </style>
 </head>
 <body>
-  <main class="card">
-    <img class="photo" src="rana-ali.jpg" alt="Rana Ali" title="Rana Ali">
-    <h1>Rana Ali</h1>
-  </main>
-</body>
+<div id="progress" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+<div id="loader" aria-hidden="true">
+ <span class="cubeWrap"><span class="cube"><i class="f1">R<b>A</b></i><i class="f2">R<b>A</b></i><i class="f3">R<b>A</b></i><i class="f4">R<b>A</b></i><i class="f5">R<b>A</b></i><i class="f6">R<b>A</b></i></span></span>
+ <div class="lname">RANA ALI</div><div class="lsub">Websites · Automation · Design</div>
+ <div class="lbar"><i id="lfill"></i></div><div class="lnum"><span id="lnum">0</span>%</div>
+</div>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="wname" id="wname">HOME</div></div>
+<style>
+/* hero */
+.hero{position:relative;min-height:100svh;color:var(--paper);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:112%;object-fit:cover;object-position:50% 42%;transform:scale(1.06);animation:heroZoom 9s var(--ease) both}
+@keyframes heroZoom{from{transform:scale(1.17)}to{transform:scale(1.05)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,7,5,.85) 0%,rgba(10,7,5,.48) 48%,rgba(10,7,5,.06) 80%),linear-gradient(0deg,rgba(10,7,5,.9),transparent 48%),linear-gradient(180deg,rgba(10,7,5,.58),transparent 30%)}
+#gl3d{position:absolute;inset:0;z-index:2;pointer-events:none}
+#gl3d canvas{display:block}
+.orb{position:absolute;z-index:2;border-radius:50%;pointer-events:none}
+.orb.o1{width:180px;height:180px;right:7%;top:15%;background:radial-gradient(circle at 32% 28%,rgba(255,240,205,.55),rgba(217,184,120,.22) 42%,rgba(94,28,30,.06) 72%);border:1px solid rgba(217,184,120,.4);animation:floaty 9s ease-in-out infinite}
+.orb.o2{width:88px;height:88px;left:47%;top:19%;background:radial-gradient(circle at 32% 28%,rgba(255,240,205,.6),rgba(125,42,44,.3) 48%,transparent 75%);border:1px solid rgba(217,184,120,.45);animation:floaty 7s -2s ease-in-out infinite}
+.orb.o3{width:52px;height:52px;left:5%;bottom:30%;background:radial-gradient(circle at 32% 28%,#fff,rgba(217,184,120,.4) 45%,transparent 75%);animation:floaty 6s -4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.ring3d{position:absolute;z-index:2;right:3%;bottom:22%;width:270px;height:270px;border-radius:50%;border:1.5px solid rgba(217,184,120,.45);box-shadow:0 0 0 22px rgba(217,184,120,.06),0 0 0 48px rgba(94,28,30,.08),inset 0 0 60px rgba(217,184,120,.14);transform:rotateX(64deg) rotateZ(-18deg);pointer-events:none;animation:ringFloat 10s ease-in-out infinite}
+@keyframes ringFloat{0%,100%{transform:rotateX(64deg) rotateZ(-18deg) translateY(0)}50%{transform:rotateX(57deg) rotateZ(-8deg) translateY(-18px)}}
+.heroInner{position:relative;z-index:3;width:100%;padding-top:150px;padding-bottom:clamp(34px,5vw,58px)}
+.heroMeta{display:flex;flex-wrap:wrap;gap:14px 44px;font-size:10.5px;font-weight:800;letter-spacing:.4em;text-transform:uppercase;color:#e6d9bd;margin-bottom:26px}
+.heroMeta span b{color:var(--brass2)}
+.avail{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(217,184,120,.55);border-radius:999px;padding:10px 20px;font-size:10.5px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#f2e7cf;background:rgba(22,17,11,.4);backdrop-filter:blur(10px);box-shadow:4px 4px 0 rgba(217,184,120,.2)}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--brass2);box-shadow:0 0 0 0 rgba(217,184,120,.65);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(217,184,120,0)}100%{box-shadow:0 0 0 0 rgba(217,184,120,0)}}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(76px,15vw,232px);line-height:1.04;letter-spacing:.015em;margin-top:26px;perspective:900px}
+.hero h1 .layerName{text-shadow:1px 1px 0 rgba(169,124,63,.6),2px 2px 0 rgba(169,124,63,.45),3px 3px 0 rgba(125,42,44,.4),5px 5px 0 rgba(94,28,30,.32),8px 8px 0 rgba(60,18,20,.26),13px 15px 38px rgba(0,0,0,.72)}
+.hero h1 .ali{color:transparent;-webkit-text-stroke:2px rgba(244,239,229,.94);filter:drop-shadow(3px 3px 0 rgba(217,184,120,.45)) drop-shadow(7px 7px 0 rgba(125,42,44,.35)) drop-shadow(14px 16px 28px rgba(0,0,0,.65))}
+.hero h1 .dot{color:var(--brass2);-webkit-text-stroke:0}
+.roleLine{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px;font-family:var(--display);font-size:clamp(19px,2.6vw,31px);color:#f2e7cf}
+.roleLine span{display:inline-flex;align-items:center;gap:26px}
+.roleLine span::after{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--brass2);box-shadow:3px 3px 0 rgba(125,42,44,.6)}
+.roleLine span:last-child::after{display:none}
+.hero .tagline{font-family:var(--quote);font-style:italic;font-size:clamp(23px,3.2vw,37px);color:#f2e7cf;margin-top:22px;max-width:34ch;line-height:1.35}
+.hero p.sub{color:#e2d5ba;font-size:clamp(15.5px,1.7vw,18px);line-height:1.85;max-width:58ch;margin-top:18px}
+.hero p.sub b{color:var(--paper)}
+.heroCta{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+.hero .sideWord{position:absolute;right:clamp(22px,3.5vw,54px);top:50%;transform:translateY(-58%);z-index:3;writing-mode:vertical-rl;font-family:var(--display);font-size:clamp(17px,2.2vw,27px);letter-spacing:.62em;color:transparent;-webkit-text-stroke:1px rgba(244,239,229,.75);text-shadow:4px 4px 0 rgba(169,124,63,.25)}
+.heroStats{position:relative;z-index:3;border-top:1px solid var(--lineD);background:rgba(12,9,6,.58);backdrop-filter:blur(14px)}
+.heroStats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.heroStats div{padding:26px 22px;border-left:1px solid var(--lineD);text-align:center}
+.heroStats div:first-child{border-left:0}
+.heroStats b{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.4vw,58px);color:var(--brass2);display:block;line-height:1;text-shadow:2px 2px 0 rgba(94,28,30,.55),5px 5px 0 rgba(0,0,0,.35)}
+.heroStats div>span{display:block;margin-top:10px;font-size:10px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#d8c9ae;line-height:1.9}
+
+/* marquee */
+.marquee{overflow:hidden;padding:24px 0;background:linear-gradient(90deg,#471416,var(--wine) 45%,#471416);color:var(--paper);position:relative;z-index:2;box-shadow:0 18px 44px rgba(94,28,30,.3)}
+.marquee .track{display:flex;width:max-content;animation:marq 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-family:var(--display);font-size:clamp(22px,3.2vw,40px);letter-spacing:.16em;padding:0 32px;white-space:nowrap;text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.marquee span i{color:var(--brass2);font-style:normal;font-size:.55em;vertical-align:middle}
+.marquee.rev{background:var(--paper);box-shadow:none;padding:16px 0 20px;border-bottom:1px solid var(--line)}
+.marquee.rev .track{animation-direction:reverse;animation-duration:56s}
+.marquee.rev span{font-size:clamp(16px,2.1vw,25px);color:transparent;-webkit-text-stroke:1px rgba(94,28,30,.6);text-shadow:3px 3px 0 rgba(169,124,63,.16)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* manifesto */
+.manifesto{font-family:var(--display);font-size:clamp(32px,5vw,68px);line-height:1.28;max-width:21ch;text-shadow:2px 2px 0 rgba(169,124,63,.2),5px 5px 0 rgba(94,28,30,.08)}
+.manifesto em{font-family:var(--quote);font-style:italic;color:var(--wine)}
+.manifesto .dim{color:var(--faint)}
+.maniGrid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(34px,6vw,96px);align-items:start}
+.maniSide{border-top:2px solid var(--ink);padding-top:26px;box-shadow:0 -6px 0 -4px rgba(169,124,63,.5)}
+.maniSide p{color:var(--muted);line-height:1.9;font-size:16.5px}
+.maniSide p b{color:var(--ink)}
+.maniSide .sig{font-family:var(--quote);font-style:italic;font-size:34px;color:var(--wine);margin-top:20px}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2.4vw,30px);margin-top:56px;perspective:1500px}
+.pillar{position:relative;border-radius:8px;overflow:hidden;text-align:left;color:var(--paper);display:flex;align-items:flex-end;transform-style:preserve-3d;will-change:transform;background:var(--ink);box-shadow:14px 14px 0 rgba(169,124,63,.2),28px 28px 0 rgba(94,28,30,.1),0 44px 80px rgba(22,17,11,.3)}
+.pillar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%;transform:scale(1.04);transition:transform 1.15s var(--ease),filter 1.15s;filter:saturate(.94)}
+.pillar:hover img{transform:scale(1.13);filter:saturate(1.09)}
+.pillar::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,5,3,.95) 3%,rgba(8,5,3,.32) 48%,transparent 72%)}
+.pillar .glare{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(255,236,196,.2),transparent 65%);opacity:0;transition:opacity .4s}
+.pillar:hover .glare{opacity:1}
+.pillar .pbody{position:relative;z-index:2;padding:36px 32px;width:100%;transform:translateZ(52px)}
+.pillar .pno{font-size:11px;font-weight:800;letter-spacing:.44em;color:var(--brass2)}
+.pillar h3{font-family:var(--display);font-weight:400;font-size:clamp(32px,3.6vw,50px);line-height:1.12;margin:14px 0 10px;text-shadow:2px 2px 0 rgba(94,28,30,.6),5px 5px 18px rgba(0,0,0,.6)}
+.pillar p{color:#e2d5ba;font-size:15.5px;line-height:1.75;max-width:34ch}
+.pillar .go{display:inline-flex;align-items:center;gap:14px;margin-top:24px;font-size:11px;font-weight:800;letter-spacing:.36em;text-transform:uppercase;color:var(--brass2)}
+.pillar .go i{width:42px;height:42px;border:1px solid rgba(217,184,120,.65);border-radius:50%;display:grid;place-items:center;font-style:normal;transition:.45s;box-shadow:3px 3px 0 rgba(217,184,120,.25)}
+.pillar:hover .go i{background:var(--brass);color:#1d1204;transform:rotate(-45deg)}
+.p1{grid-column:span 5;min-height:640px}.p2{grid-column:span 4;min-height:640px;margin-top:64px}.p3{grid-column:span 3;min-height:640px}
+
+/* depth showcase */
+.depthGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,28px);margin-top:58px;perspective:1500px}
+.depthCard{position:relative;border:1px solid rgba(217,184,120,.4);border-radius:10px;padding:clamp(30px,3.2vw,44px);background:linear-gradient(165deg,rgba(169,124,63,.16),rgba(244,239,229,.03) 52%,rgba(94,28,30,.3));overflow:hidden;box-shadow:12px 12px 0 rgba(169,124,63,.16),24px 24px 0 rgba(94,28,30,.18),0 44px 80px rgba(0,0,0,.45)}
+.depthCard::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,236,196,.18),transparent 65%);opacity:0;transition:opacity .45s;pointer-events:none}
+.depthCard:hover::before{opacity:1}
+.depthCard>*{transform:translateZ(36px)}
+.depthCard .dnum{font-family:var(--display);font-size:clamp(56px,6vw,84px);line-height:1;color:transparent;-webkit-text-stroke:1.8px rgba(217,184,120,.9);text-shadow:4px 4px 0 rgba(125,42,44,.4),8px 8px 0 rgba(169,124,63,.2)}
+.depthCard h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.8vw,36px);line-height:1.16;margin:22px 0 12px}
+.depthCard p{color:#cdbda0;font-size:15.5px;line-height:1.85}
+.depthCard ul{list-style:none;margin-top:22px;border-top:1px solid var(--lineD)}
+.depthCard li{padding:11px 0;border-bottom:1px solid var(--lineD);font-size:14.5px;color:#e2d5ba;display:flex;gap:12px;align-items:baseline}
+.depthCard li::before{content:"—";color:var(--brass2);font-weight:800}
+
+/* full bleed quote */
+.bleed{position:relative;padding:clamp(120px,16vw,210px) 0;text-align:center;color:var(--paper);overflow:hidden}
+.bleed .bgimg{position:absolute;inset:-14% 0}
+.bleed .bgimg img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.bleed .shade{position:absolute;inset:0;background:radial-gradient(72% 92% at 50% 50%,rgba(10,7,5,.52),rgba(10,7,5,.94))}
+.bleed .inner{position:relative;z-index:2}
+.bleed p.big{font-family:var(--quote);font-style:italic;font-size:clamp(34px,5.4vw,68px);line-height:1.3;max-width:25ch;margin:28px auto 0;color:#f6ecd6;text-shadow:3px 3px 0 rgba(94,28,30,.5),8px 10px 30px rgba(0,0,0,.7)}
+.bleed p.big em{font-style:italic;color:var(--brass2)}
+
+/* page head */
+.pageHead{padding:clamp(160px,20vw,230px) clamp(20px,4.5vw,60px) clamp(26px,4vw,50px);position:relative;overflow:hidden;max-width:1400px;margin:0 auto}
+.pageHead .ghost{position:absolute;right:-10px;top:clamp(100px,13vw,160px);font-family:var(--display);font-size:clamp(96px,17vw,260px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(22,17,11,.14);letter-spacing:.03em;pointer-events:none;white-space:nowrap;text-shadow:7px 7px 0 rgba(169,124,63,.1),14px 14px 0 rgba(94,28,30,.06)}
+.pageHead h2{font-family:var(--display);font-weight:400;font-size:clamp(56px,9.5vw,140px);line-height:1.02;margin:24px 0 22px;position:relative;text-shadow:2px 2px 0 rgba(169,124,63,.25),5px 5px 0 rgba(94,28,30,.1)}
+.pageHead h2 em{font-family:var(--quote);font-style:italic;color:var(--wine)}
+
+/* story */
+.story{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(34px,5.5vw,88px);align-items:start}
+.storyImg{position:sticky;top:104px}
+.storyImg .frame{position:relative;border-radius:8px;overflow:hidden;box-shadow:16px 16px 0 rgba(169,124,63,.22),32px 32px 0 rgba(94,28,30,.1),0 60px 120px rgba(22,17,11,.35)}
+.storyImg img{width:100%;height:min(76svh,720px);object-fit:cover;object-position:50% 10%;transition:opacity .55s ease,transform 1.4s var(--ease)}
+.storyImg.swap img{opacity:0;transform:scale(1.07)}
+.storyImg figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 30px 26px;background:linear-gradient(0deg,rgba(8,5,3,.93),transparent);font-family:var(--quote);font-style:italic;font-size:24px;color:#f2e7cf}
+.chapBtn{width:100%;text-align:left;padding:32px 6px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:70px 1fr;gap:20px;align-items:start;transition:.45s;position:relative}
+.chapBtn:first-child{border-top:1px solid var(--line)}
+.chapBtn .n{font-family:var(--display);color:var(--faint);font-size:18px;letter-spacing:.2em;padding-top:9px;transition:.4s}
+.chapBtn h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.6vw,46px);color:#8a7a63;transition:.4s;line-height:1.18}
+.chapBtn p{color:var(--muted);line-height:1.9;font-size:16px;max-width:56ch;max-height:0;overflow:hidden;opacity:0;transition:max-height .7s var(--ease),opacity .6s,margin .6s}
+.chapBtn:hover h3{color:var(--ink);transform:translateX(10px)}
+.chapBtn.on .n{color:var(--wine)}
+.chapBtn.on h3{color:var(--wine);text-shadow:2px 2px 0 rgba(169,124,63,.3)}
+.chapBtn.on p{max-height:300px;opacity:1;margin-top:14px}
+.chapBtn::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--wine),var(--brass));transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.chapBtn.on::before{transform:scaleX(1)}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px);margin-top:70px;perspective:1300px}
+.principle{border:1px solid var(--line);border-radius:10px;padding:32px 28px;background:linear-gradient(165deg,rgba(255,255,255,.55),rgba(236,227,210,.5));transition:.45s;box-shadow:9px 9px 0 rgba(169,124,63,.16),18px 18px 0 rgba(94,28,30,.07);transform-style:preserve-3d}
+.principle:hover{border-color:rgba(169,124,63,.65)}
+.principle>*{transform:translateZ(26px)}
+.principle .pn{font-family:var(--display);font-size:16px;color:var(--wine);letter-spacing:.3em}
+.principle h3{font-family:var(--display);font-weight:400;font-size:26px;margin:16px 0 10px;line-height:1.2}
+.principle p{color:var(--muted);font-size:15px;line-height:1.8}
+
+/* expertise accordion */
+.skill{border-top:1px solid var(--line)}
+.skillRow{border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.skillHead{width:100%;display:grid;grid-template-columns:84px 1fr auto;gap:22px;align-items:center;text-align:left;padding:clamp(30px,4vw,48px) 8px;position:relative;z-index:2}
+.skillHead .n{font-family:var(--display);color:var(--faint);letter-spacing:.24em;font-size:17px}
+.skillHead h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.8vw,60px);line-height:1.1;transition:.45s}
+.skillHead .kind{font-size:11px;font-weight:800;letter-spacing:.4em;text-transform:uppercase;color:var(--wine);display:block;margin-bottom:9px;font-family:var(--sans)}
+.skillHead .plus{width:56px;height:56px;flex:none;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:25px;font-weight:300;color:var(--wine);transition:.55s var(--ease);box-shadow:4px 4px 0 rgba(169,124,63,.22)}
+.skillRow:hover .skillHead h3{transform:translateX(16px);color:var(--wine);text-shadow:2px 2px 0 rgba(169,124,63,.35),5px 5px 0 rgba(94,28,30,.12)}
+.skillRow.open .plus{transform:rotate(135deg);background:linear-gradient(135deg,var(--wine),var(--wine2));color:var(--paper);border-color:transparent}
+.skillBody{max-height:0;overflow:hidden;transition:max-height .9s var(--ease)}
+.skillBody .inner{display:grid;grid-template-columns:84px 1.1fr 1fr;gap:28px;padding:0 8px clamp(38px,4.5vw,58px)}
+.skillBody p{color:var(--muted);line-height:1.95;font-size:16.5px;max-width:54ch}
+.skillBody p b{color:var(--ink)}
+.skillBody ul{list-style:none}
+.skillBody li{padding:14px 0;border-bottom:1px dashed var(--line);color:#4c4132;font-size:15px;display:flex;gap:14px;align-items:baseline;line-height:1.65}
+.skillBody li::before{content:"◆";color:var(--brass);font-size:9px}
+.skillRow .wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(94,28,30,.08),transparent 62%);opacity:0;transition:opacity .6s;pointer-events:none}
+.skillRow:hover .wash,.skillRow.open .wash{opacity:1}
+.skillRow .ghostNo{position:absolute;right:2%;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:clamp(90px,13vw,190px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(22,17,11,.13);pointer-events:none;text-shadow:6px 6px 0 rgba(169,124,63,.08)}
+
+/* services */
+.svcGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,28px);margin-top:58px;perspective:1400px}
+.svc{position:relative;border:1px solid var(--line);border-radius:10px;padding:clamp(32px,3.4vw,46px);background:linear-gradient(170deg,rgba(255,255,255,.6),rgba(236,227,210,.45) 55%);overflow:hidden;transform-style:preserve-3d;will-change:transform;transition:border-color .45s;box-shadow:11px 11px 0 rgba(169,124,63,.16),22px 22px 0 rgba(94,28,30,.07)}
+.svc:hover{border-color:rgba(169,124,63,.7)}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(169,124,63,.18),transparent 65%);opacity:0;transition:opacity .45s;pointer-events:none}
+.svc:hover::before{opacity:1}
+.svc>*{transform:translateZ(34px)}
+.svc .sno{font-family:var(--display);font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(94,28,30,.65);text-shadow:3px 3px 0 rgba(169,124,63,.25),6px 6px 0 rgba(94,28,30,.1);transform:translateZ(58px)}
+.svc h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.7vw,34px);line-height:1.16;margin:24px 0 14px}
+.svc p{color:var(--muted);font-size:15.5px;line-height:1.85}
+.svc ul{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+.svc li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#4c4132;display:flex;gap:12px;align-items:baseline}
+.svc li::before{content:"—";color:var(--wine);font-weight:800}
+.svc.wide{grid-column:span 3;background:linear-gradient(120deg,rgba(94,28,30,.94),rgba(58,16,18,.97));color:var(--paper);border-color:rgba(217,184,120,.45)}
+.svc.wide p{color:#e2d5ba}.svc.wide li{color:#e2d5ba;border-color:var(--lineD)}.svc.wide ul{border-color:var(--lineD)}
+.svc.wide .sno{-webkit-text-stroke:1.5px rgba(217,184,120,.85)}
+
+/* process */
+.steps{margin-top:58px;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:130px 1fr 1.2fr;gap:clamp(22px,4vw,64px);align-items:start;padding:clamp(36px,4.5vw,56px) 8px;border-bottom:1px solid var(--line);position:relative;transition:.45s}
+.step:hover{background:linear-gradient(90deg,rgba(94,28,30,.07),transparent 65%)}
+.step .snum{font-family:var(--display);font-size:clamp(52px,6vw,84px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(94,28,30,.65);text-shadow:3px 3px 0 rgba(169,124,63,.25),6px 6px 0 rgba(94,28,30,.1);transition:.45s}
+.step:hover .snum{color:var(--wine);-webkit-text-stroke:1.5px var(--wine)}
+.step h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.4vw,44px);line-height:1.14}
+.step h3 small{display:block;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.4em;text-transform:uppercase;color:var(--wine);margin-bottom:12px}
+.step p{color:var(--muted);line-height:1.9;font-size:16px;max-width:56ch}
+.step p b{color:var(--ink)}
+
+/* capability index */
+.indexTable{margin-top:58px;border-top:1px solid var(--line)}
+.indexRow{display:grid;grid-template-columns:90px 1.2fr 1.6fr auto;gap:26px;align-items:center;padding:28px 8px;border-bottom:1px solid var(--line);transition:.4s}
+.indexRow:hover{background:linear-gradient(90deg,rgba(94,28,30,.08),transparent 70%);padding-left:22px}
+.indexRow .in2{font-family:var(--display);color:var(--faint);letter-spacing:.22em}
+.indexRow h3{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.6vw,32px)}
+.indexRow p{color:var(--muted);font-size:15px;line-height:1.75}
+.indexRow .lvl{font-size:10px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--wine);border:1px solid rgba(94,28,30,.45);border-radius:999px;padding:10px 18px;white-space:nowrap;box-shadow:3px 3px 0 rgba(169,124,63,.25)}
+
+/* gallery */
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:46px 0 42px}
+.filters button{min-height:52px;padding:14px 30px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);transition:.4s;box-shadow:4px 4px 0 rgba(169,124,63,.16)}
+.filters button:hover{border-color:var(--brass);color:var(--ink)}
+.filters button.on{background:linear-gradient(120deg,var(--wine),var(--wine2));border-color:transparent;color:var(--paper);box-shadow:0 5px 0 #380e10,0 16px 36px rgba(94,28,30,.32)}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,26px);perspective:1500px}
+.gal figure{position:relative;border-radius:8px;overflow:hidden;cursor:zoom-in;background:var(--ink);box-shadow:12px 12px 0 rgba(169,124,63,.18),24px 24px 0 rgba(94,28,30,.08);transform-style:preserve-3d}
+.gal figure.hide{display:none}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;transform:scale(1.03);transition:transform 1.15s var(--ease),filter 1.15s;filter:saturate(.94)}
+.gal figure:hover img{transform:scale(1.11);filter:saturate(1.09)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:80px 26px 24px;background:linear-gradient(0deg,rgba(8,5,3,.95),transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:var(--paper);transform:translateZ(30px)}
+.gal figcaption b{font-family:var(--display);font-weight:400;letter-spacing:.14em;text-transform:uppercase;font-size:21px;display:block}
+.gal figcaption span{color:#e2d5ba;font-size:13.5px}
+.gal figcaption .idx{font-family:var(--display);color:var(--brass2);font-size:15px;letter-spacing:.2em;white-space:nowrap}
+.g1{grid-column:span 7;aspect-ratio:16/11}.g2{grid-column:span 5;aspect-ratio:5/6.6}
+.g3{grid-column:span 4;aspect-ratio:4/5.4}.g4{grid-column:span 4;aspect-ratio:4/5.4}.g5{grid-column:span 4;aspect-ratio:4/5.4}
+.g6{grid-column:span 12;aspect-ratio:21/9}.g6 img{object-position:50% 28%}
+
+/* contact */
+.contact{position:relative;overflow:hidden;color:var(--paper)}
+.contact .bg{position:absolute;inset:0}
+.contact .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.contact .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,5,.82),rgba(10,7,5,.62) 45%,rgba(10,7,5,.97))}
+.contactInner{position:relative;z-index:2;text-align:center;padding:clamp(174px,21vw,244px) 0 clamp(84px,10vw,134px)}
+.contact h2{font-family:var(--display);font-weight:400;font-size:clamp(56px,11vw,152px);line-height:1.04;margin:24px 0 22px;text-shadow:2px 2px 0 rgba(169,124,63,.5),5px 5px 0 rgba(94,28,30,.4),10px 12px 34px rgba(0,0,0,.7)}
+.contact h2 em{font-family:var(--quote);font-style:italic;color:var(--brass2)}
+.contact .lead{margin:0 auto;color:#e2d5ba}.contact .lead b{color:var(--paper)}
+.contact .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:46px}
+.infoRows{max-width:920px;margin:clamp(62px,8vw,96px) auto 0;text-align:left;border:1px solid rgba(217,184,120,.4);border-radius:10px;background:rgba(12,9,6,.58);backdrop-filter:blur(14px);padding:6px clamp(18px,3vw,36px);box-shadow:14px 14px 0 rgba(169,124,63,.18),28px 28px 0 rgba(94,28,30,.14),0 50px 100px rgba(0,0,0,.5)}
+.infoRows div{display:grid;grid-template-columns:220px 1fr auto;gap:22px;align-items:center;padding:27px 4px;border-bottom:1px solid var(--lineD)}
+.infoRows div:last-child{border-bottom:0}
+.infoRows small{font-size:10.5px;font-weight:800;letter-spacing:.38em;text-transform:uppercase;color:#d8c9ae}
+.infoRows b{font-family:var(--display);font-weight:400;font-size:clamp(20px,2.6vw,29px);letter-spacing:.05em}
+.copyBtn{border:1px solid rgba(217,184,120,.65);border-radius:999px;padding:12px 24px;font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--brass2);transition:.4s;min-height:48px;box-shadow:3px 3px 0 rgba(217,184,120,.2)}
+.copyBtn:hover{background:var(--brass);color:#1d1204}
+
+/* footer / lightbox / toast */
+footer{background:radial-gradient(100% 160% at 50% 0%,rgba(94,28,30,.5),transparent 60%),var(--ink);color:var(--paper);padding:64px 0 calc(54px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));position:relative;z-index:2;overflow:hidden}
+footer .fbig{font-family:var(--display);font-size:clamp(64px,12vw,184px);line-height:1.02;text-align:center;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1.5px rgba(217,184,120,.55);text-shadow:6px 6px 0 rgba(94,28,30,.35),13px 13px 0 rgba(169,124,63,.14);white-space:nowrap}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 44px;justify-content:space-between;align-items:center;margin-top:44px}
+footer .fbrand{font-family:var(--display);letter-spacing:.36em;font-size:18px}
+footer .fbrand span{color:var(--brass2)}
+footer p{color:#c4b69c;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+#toTop{width:56px;height:56px;border:1px solid rgba(217,184,120,.6);border-radius:50%;display:grid;place-items:center;color:var(--brass2);font-size:20px;transition:.45s;box-shadow:4px 4px 0 rgba(217,184,120,.2)}
+#toTop:hover{background:var(--brass);color:#1d1204;transform:translateY(-5px)}
+#light{position:fixed;inset:0;z-index:360;background:rgba(8,5,3,.97);backdrop-filter:blur(14px);display:none;place-items:center;padding:24px}
+#light.on{display:grid}
+#light img{max-height:84svh;max-width:min(94vw,680px);border-radius:10px;border:1px solid rgba(217,184,120,.5);box-shadow:16px 16px 0 rgba(169,124,63,.25),32px 32px 0 rgba(94,28,30,.2),0 60px 140px rgba(0,0,0,.95);animation:fadeSwap .55s var(--ease)}
+@keyframes fadeSwap{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#light .x,#light .navB{position:absolute;width:58px;height:58px;border-radius:50%;border:1px solid rgba(217,184,120,.6);font-size:21px;color:var(--brass2);background:rgba(22,17,11,.9);display:grid;place-items:center;transition:.35s;z-index:3;box-shadow:4px 4px 0 rgba(169,124,63,.25)}
+#light .x:hover,#light .navB:hover{background:var(--brass);color:#1d1204}
+#light .x{top:20px;right:20px}
+#light .prev{left:18px;top:50%;transform:translateY(-50%)}
+#light .next{right:18px;top:50%;transform:translateY(-50%)}
+#light figcaption{position:absolute;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:0;right:0;text-align:center;font-family:var(--quote);font-style:italic;font-size:26px;color:#f2e7cf;padding:0 70px}
+#light .count{position:absolute;top:36px;left:30px;font-family:var(--display);letter-spacing:.3em;color:#d8c9ae;font-size:15px}
+#toast{opacity:0;visibility:hidden;position:fixed;left:50%;bottom:calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,100px);z-index:370;background:linear-gradient(120deg,var(--wine),var(--wine2));color:var(--paper);font-weight:800;font-size:13px;letter-spacing:.14em;padding:17px 32px;border-radius:999px;box-shadow:0 6px 0 #380e10,0 26px 60px rgba(0,0,0,.5);transition:transform .6s var(--ease);pointer-events:none}
+#toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+@media(max-width:1080px){
+ nav.desk,.clock{display:none}
+ #burger{display:grid}
+ .maniGrid{grid-template-columns:1fr}
+ .p1,.p2,.p3{grid-column:span 12;min-height:470px;margin-top:0}
+ .depthGrid{grid-template-columns:1fr}
+ .story{grid-template-columns:1fr}.storyImg{position:relative;top:0}.storyImg img{height:min(60svh,540px)}
+ .principles{grid-template-columns:1fr 1fr}
+ .skillBody .inner{grid-template-columns:1fr}
+ .svcGrid{grid-template-columns:1fr 1fr}.svc.wide{grid-column:span 2}
+ .step{grid-template-columns:90px 1fr}.step p{grid-column:2}
+ .indexRow{grid-template-columns:56px 1fr auto}.indexRow p{display:none}
+ .g1,.g2,.g3,.g4,.g5{grid-column:span 12;aspect-ratio:4/4.7}
+ .g6{aspect-ratio:4/3.6}
+ .infoRows div{grid-template-columns:1fr;gap:8px}
+ .heroStats .wrap{grid-template-columns:1fr 1fr}
+ .heroStats div{border-top:1px solid var(--lineD)}
+ .heroStats div:nth-child(-n+2){border-top:0}
+ .heroStats div:nth-child(3){border-left:0}
+ .ring3d{display:none}.orb.o1{width:118px;height:118px}.hero .sideWord{display:none}
+}
+@media(max-width:620px){
+ .kicker{font-size:9.5px;letter-spacing:.3em;gap:10px}.kicker::before,.kicker.center::after{width:26px}
+ .skillHead{grid-template-columns:1fr auto}.skillHead .n{display:none}
+ .chapBtn{grid-template-columns:46px 1fr;gap:12px}
+ .principles,.svcGrid{grid-template-columns:1fr}.svc.wide{grid-column:span 1}
+ .step{grid-template-columns:1fr;gap:16px}.step p{grid-column:1}
+ .indexRow{grid-template-columns:1fr auto}.indexRow .in2{display:none}
+ #light .prev{left:8px}#light .next{right:8px}
+ .btn{padding:16px 26px}
+ .hero h1{font-size:clamp(68px,19vw,112px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}.mask>span{transform:none}
+ #loader{display:none}
+}
+</style>
+
+<header id="header">
+ <button class="logo" data-go="home" aria-label="Rana Ali — Home">
+  <span class="cubeWrap" aria-hidden="true"><span class="cube"><i class="f1">R<b>A</b></i><i class="f2">R<b>A</b></i><i class="f3">R<b>A</b></i><i class="f4">R<b>A</b></i><i class="f5">R<b>A</b></i><i class="f6">R<b>A</b></i></span></span>
+  <span><b>RANA ALI</b><small>Websites · Automation · Design</small></span>
+ </button>
+ <nav class="desk" aria-label="Pages">
+  <button data-go="home" class="on">Home</button>
+  <button data-go="profile">Profile</button>
+  <button data-go="expertise">Expertise</button>
+  <button data-go="services">Services</button>
+  <button data-go="process">Process</button>
+  <button data-go="gallery">Gallery</button>
+  <button data-go="contact">Contact</button>
+ </nav>
+ <div class="clock" aria-hidden="true">Sadiqabad<br><b id="clock">--:--</b> PKT</div>
+ <button id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<div id="menu" aria-label="Mobile menu" hidden>
+ <button data-go="home" class="on"><small>01</small>Home</button>
+ <button data-go="profile"><small>02</small>Profile</button>
+ <button data-go="expertise"><small>03</small>Expertise</button>
+ <button data-go="services"><small>04</small>Services</button>
+ <button data-go="process"><small>05</small>Process</button>
+ <button data-go="gallery"><small>06</small>Gallery</button>
+ <button data-go="contact"><small>07</small>Contact</button>
+ <p class="mfoot">Rana Ali — Sadiqabad · Punjab · Pakistan</p>
+</div>
+
+<main>
+<!-- ============ HOME ============ -->
+<div class="page on" id="page-home">
+ <section class="hero" id="hero">
+  <div class="bg"><img src="img-12cba3d3c6dc.webp" alt="Rana Ali in a black suit against city lights"></div>
+  <div class="shade"></div>
+  <div id="gl3d" aria-hidden="true"></div>
+  <div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div><div class="orb o3" aria-hidden="true"></div>
+  <div class="ring3d" aria-hidden="true"></div>
+  <div class="sideWord" aria-hidden="true">SADIQABAD · PUNJAB</div>
+  <div class="wrap heroInner">
+   <div class="heroMeta reveal in"><span>Official Website</span><span><b>Sadiqabad</b> · Punjab · Pakistan</span><span>Websites · Automation · Design</span></div>
+   <span class="avail reveal in"><i></i>Available for serious work</span>
+   <h1>
+    <span class="mask in"><span class="layerName">RANA<span class="echo" aria-hidden="true">RANA</span><span class="echo2" aria-hidden="true">RANA</span></span></span>
+    <span class="mask in"><span class="layerName"><span class="ali">ALI</span><span class="dot">.</span><span class="echo" aria-hidden="true">ALI.</span><span class="echo2" aria-hidden="true">ALI.</span></span></span>
+   </h1>
+   <div class="roleLine reveal in"><span>Websites</span><span>Automation</span><span>Design</span><span>Systems</span></div>
+   <p class="tagline reveal in">One name. One standard. In every piece of work.</p>
+   <p class="sub reveal in">I build the digital side of a business end to end — <b>websites that present with authority, WhatsApp systems that answer and sell, billing and stock software that keeps accounts exact, and design and video that make people stop and look.</b></p>
+   <div class="heroCta reveal in">
+    <button class="btn brass magnetic" data-go="expertise">Explore Expertise <span class="arr">→</span></button>
+    <button class="btn ghost magnetic" data-go="services">View Services <span class="arr">→</span></button>
+   </div>
+  </div>
+  <div class="heroStats"><div class="wrap">
+   <div><b><span data-count="7">7</span>+</b><span>Core<br>Disciplines</span></div>
+   <div><b><span data-count="7">7</span></b><span>Dedicated<br>Pages</span></div>
+   <div><b><span data-count="2">2</span></b><span>Languages<br>Urdu · English</span></div>
+   <div><b><span data-count="1">1</span></b><span>Standard<br>Every Project</span></div>
+  </div></div>
+ </section>
+
+ <div class="marquee" aria-hidden="true"><div class="track" id="marq1"></div></div>
+ <div class="marquee rev" aria-hidden="true"><div class="track" id="marq2"></div></div>
+
+ <section class="block"><div class="wrap">
+  <p class="kicker reveal">The Standard</p>
+  <div class="maniGrid" style="margin-top:34px">
+   <p class="manifesto reveal">Technology with <em>judgement.</em> Design with <em>discipline.</em> <span class="dim">Work that carries a name — and protects it.</span></p>
+   <div class="maniSide">
+    <p>Every project is judged by one question: <b>does this deserve the name attached to it?</b> Structure before decoration. Clarity before noise. A finished result before a long explanation. That is the difference between work that merely exists and work that commands respect.</p>
+    <p class="sig">— Rana Ali</p>
+    <div style="margin-top:28px"><button class="btn ghostD magnetic" data-go="profile">Read the Profile <span class="arr">→</span></button></div>
+   </div>
+  </div>
+
+  <div class="pillars">
+   <button class="pillar p1 tilt3d" data-go="expertise">
+    <img src="img-203d2c4d4105.webp" alt="Rana Ali working at a desk with a laptop"><span class="glare"></span>
+    <span class="pbody"><span class="pno">01 — EXPERTISE</span><h3>Websites &amp;<br>Systems</h3><p>Multi-page websites, online stores, billing, stock and account systems — structured, fast and exact.</p><span class="go">Explore <i>→</i></span></span>
+   </button>
+   <button class="pillar p2 tilt3d" data-go="services">
+    <img src="img-8cc9d91dbdde.webp" alt="Rana Ali in a black suit above city lights"><span class="glare"></span>
+    <span class="pbody"><span class="pno">02 — SERVICES</span><h3>Automation &amp;<br>Commerce</h3><p>WhatsApp ordering and replies, catalogues, checkout flows — the customer journey handled without friction.</p><span class="go">Explore <i>→</i></span></span>
+   </button>
+   <button class="pillar p3 tilt3d" data-go="gallery">
+    <img src="img-c1d80f59419d.webp" alt="Portrait of Rana Ali in golden light"><span class="glare"></span>
+    <span class="pbody"><span class="pno">03 — DESIGN</span><h3>Brand, Video<br>&amp; Presence</h3><p>Posters, identity, video and Urdu content with a finish people remember.</p><span class="go">View <i>→</i></span></span>
+   </button>
+  </div>
+ </div></section>
+
+ <section class="block dark"><div class="wrap">
+  <p class="kicker light reveal">Depth &amp; Dimension</p>
+  <h2 class="title reveal">Built in layers.<br><em>Finished in depth.</em></h2>
+  <p class="lead reveal">Every surface carries dimension — <b>layered identity, inline and outline typography, glass, shadow and motion working as one system.</b> Move across each panel and feel the depth respond.</p>
+  <div class="depthGrid">
+   <article class="depthCard tilt3d reveal"><div class="dnum">3D</div><h3>Logo Systems in Dimension</h3><p>Marks constructed as objects, not flat pictures — extruded, layered and lit so the identity holds its presence at every size.</p>
+    <ul><li>Extruded and layered logo construction</li><li>Inline, outline and stacked variants</li><li>Rotating and dimensional presentations</li><li>Consistent depth across print and screen</li></ul></article>
+   <article class="depthCard tilt3d reveal d1"><div class="dnum">Aa</div><h3>Typography with Layers</h3><p>Headlines built in strata — solid face, outline echo and shadow depth — so the words themselves carry weight and architecture.</p>
+    <ul><li>Inline and outline display lettering</li><li>Layered echo and offset shadow systems</li><li>Gradient, glass and metallic finishes</li><li>Hierarchy that reads in one second</li></ul></article>
+   <article class="depthCard tilt3d reveal d2"><div class="dnum">◐</div><h3>Motion, Light &amp; Depth</h3><p>Parallax, tilt, glare and staged transitions give every page a physical feel — responsive to the hand, disciplined in execution.</p>
+    <ul><li>Pointer-reactive 3D tilt and glare</li><li>Parallax layers and floating glass</li><li>Cinematic page transitions</li><li>Motion with restraint, never noise</li></ul></article>
+  </div>
+  <div class="bigOutline reveal" style="margin-top:76px" aria-hidden="true">PRECISION · PRESENCE</div>
+ </div></section>
+
+ <section class="bleed">
+  <div class="bgimg" data-parallax><img src="img-6435ca77d96b.webp" alt=""></div>
+  <div class="shade"></div>
+  <div class="wrap inner">
+   <p class="kicker light center reveal">Operating Principle</p>
+   <p class="big reveal">“Half-finished is not a style. <em>Finished</em> is the signature.”</p>
+   <div class="reveal" style="margin-top:42px"><button class="btn brass magnetic" data-go="process">See the Process <span class="arr">→</span></button></div>
+  </div>
+ </section>
+</div>
+
+<!-- ============ PROFILE ============ -->
+<div class="page" id="page-profile">
+ <div class="pageHead">
+  <div class="ghost" aria-hidden="true">PROFILE</div>
+  <p class="kicker reveal in">Profile</p>
+  <h2 class="reveal in">One name.<br><em>Every discipline.</em></h2>
+  <p class="lead reveal in">Select each chapter — the portrait and the statement move together. This is the working identity behind every website, system, design and film.</p>
+ </div>
+ <section class="block" style="padding-top:40px"><div class="wrap">
+  <div class="story">
+   <figure class="storyImg stackWrap" id="storyImg">
+    <div class="frame"><img id="storyPhoto" src="img-6435ca77d96b.webp" alt="Rana Ali in a black suit against city lights">
+    <figcaption id="storyCap">The standard comes first.</figcaption></div>
+   </figure>
+   <div id="chapters">
+    <button class="chapBtn on" data-img="img-6435ca77d96b.webp" data-cap="The standard comes first."><span class="n">01</span><span><h3>The Standard</h3><p>Quality is not negotiated after the work begins; it is decided before the first line, the first pixel and the first frame. Every deliverable is measured against a single test — whether it strengthens the name it carries.</p></span></button>
+    <button class="chapBtn" data-img="img-203d2c4d4105.webp" data-cap="Structure, logic, clarity."><span class="n">02</span><span><h3>Technology</h3><p>Websites, online stores, WhatsApp automation, billing, stock and ledger systems. The thinking is architectural: clear structure, dependable logic, and an interface a customer understands in seconds.</p></span></button>
+    <button class="chapBtn" data-img="img-c1d80f59419d.webp" data-cap="Composition with discipline."><span class="n">03</span><span><h3>Design &amp; Film</h3><p>Brand identity, posters, social creative and video advertising. Composition, typography, colour and rhythm are handled as one system — so the result looks deliberate from every angle.</p></span></button>
+    <button class="chapBtn" data-img="img-8cc9d91dbdde.webp" data-cap="The reference point, set here."><span class="n">04</span><span><h3>Vision</h3><p>To set the reference point for digital work in the region: websites with authority, systems with accuracy, and creative work with a finish that competitors study rather than match.</p></span></button>
+   </div>
+  </div>
+  <div class="principles">
+   <article class="principle tilt3d reveal"><div class="pn">01</div><h3>Structure First</h3><p>Pages, flows and accounts are planned before decoration begins. Strong structure is invisible — weak structure is all anyone sees.</p></article>
+   <article class="principle tilt3d reveal d1"><div class="pn">02</div><h3>Exact Accounts</h3><p>Billing, stock and credit records are built to reconcile. A system that cannot be trusted with numbers cannot be trusted at all.</p></article>
+   <article class="principle tilt3d reveal d2"><div class="pn">03</div><h3>Language That Lands</h3><p>Urdu and English written for real customers — clear offers, honest wording, and calls to action that respect the reader.</p></article>
+   <article class="principle tilt3d reveal d3"><div class="pn">04</div><h3>Finished, Always</h3><p>Delivered complete: tested on phone and desktop, checked end to end, and handed over ready to use — not nearly ready.</p></article>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:58px">
+   <button class="btn solid magnetic" data-go="expertise">Continue to Expertise <span class="arr">→</span></button>
+   <button class="btn ghostD magnetic" data-go="gallery">Gallery <span class="arr">→</span></button>
+  </div>
+ </div></section>
+</div>
+
+<!-- ============ EXPERTISE ============ -->
+<div class="page" id="page-expertise">
+ <div class="pageHead">
+  <div class="ghost" aria-hidden="true">EXPERTISE</div>
+  <p class="kicker reveal in">Expertise</p>
+  <h2 class="reveal in">Seven disciplines.<br><em>One signature.</em></h2>
+  <p class="lead reveal in">Open each discipline for the complete breakdown — <b>what is built, how it is built, and the standard it is held to.</b></p>
+ </div>
+ <section class="block" style="padding-top:40px"><div class="wrap">
+  <div class="skill" id="skillList"></div>
+
+  <div style="margin-top:96px">
+   <p class="kicker reveal">Capability</p>
+   <h2 class="title reveal">Capability <em>index.</em></h2>
+   <p class="lead reveal">The complete register, stated plainly.</p>
+   <div class="indexTable" id="indexTable"></div>
+  </div>
+ </div></section>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<div class="page" id="page-services">
+ <div class="pageHead">
+  <div class="ghost" aria-hidden="true">SERVICES</div>
+  <p class="kicker reveal in">Services</p>
+  <h2 class="reveal in">What can be<br><em>built for you.</em></h2>
+  <p class="lead reveal in">Seven complete services. Each one is delivered <b>finished, tested and ready to use</b> — with the same standard applied to a single poster as to a complete system.</p>
+ </div>
+ <section class="block" style="padding-top:30px"><div class="wrap">
+  <div class="svcGrid" id="svcGrid"></div>
+  <div class="bigOutline reveal" style="margin-top:84px" aria-hidden="true">FINISHED · TESTED · READY</div>
+ </div></section>
+ <section class="bleed">
+  <div class="bgimg" data-parallax><img src="img-8cc9d91dbdde.webp" alt=""></div>
+  <div class="shade"></div>
+  <div class="wrap inner">
+   <p class="kicker light center reveal">Engagement</p>
+   <p class="big reveal">Serious work begins with <em>a clear conversation.</em></p>
+   <div class="reveal" style="margin-top:42px"><button class="btn brass magnetic" data-go="contact">Start the Conversation <span class="arr">→</span></button></div>
+  </div>
+ </section>
+</div>
+
+<!-- ============ PROCESS ============ -->
+<div class="page" id="page-process">
+ <div class="pageHead">
+  <div class="ghost" aria-hidden="true">PROCESS</div>
+  <p class="kicker reveal in">Process</p>
+  <h2 class="reveal in">How the work<br><em>gets done.</em></h2>
+  <p class="lead reveal in">Five stages, in order, without shortcuts. <b>Each stage is completed before the next begins</b> — that discipline is visible in the finished result.</p>
+ </div>
+ <section class="block" style="padding-top:30px"><div class="wrap">
+  <div class="steps" id="steps"></div>
+  <div style="margin-top:96px">
+   <p class="kicker reveal">Questions</p>
+   <h2 class="title reveal">Questions, <em>answered.</em></h2>
+   <div class="skill" id="faqList" style="margin-top:44px"></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:58px">
+   <button class="btn solid magnetic" data-go="contact">Discuss a Project <span class="arr">→</span></button>
+   <button class="btn ghostD magnetic" data-go="services">Review Services <span class="arr">→</span></button>
+  </div>
+ </div></section>
+</div>
+
+<!-- ============ GALLERY ============ -->
+<div class="page" id="page-gallery">
+ <div class="pageHead">
+  <div class="ghost" aria-hidden="true">GALLERY</div>
+  <p class="kicker reveal in">Gallery</p>
+  <h2 class="reveal in">Presence,<br><em>in every frame.</em></h2>
+  <p class="lead reveal in">Select any portrait to view it at full scale. Move through the set with the arrows or your keyboard.</p>
+ </div>
+ <section class="block" style="padding-top:20px"><div class="wrap">
+  <div class="filters" role="group" aria-label="Gallery filters">
+   <button class="on" data-filter="all">All Portraits</button>
+   <button data-filter="portrait">Portrait</button>
+   <button data-filter="presence">Presence</button>
+  </div>
+  <div class="gal" id="gal"></div>
+ </div></section>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div class="page" id="page-contact">
+ <section class="contact">
+  <div class="bg"><img src="img-6435ca77d96b.webp" alt="Rana Ali in a black suit against city lights"></div>
+  <div class="shade"></div>
+  <div class="wrap contactInner">
+   <p class="kicker light center reveal in">Contact</p>
+   <h2 class="reveal in">Let us build<br><em>something exact.</em></h2>
+   <p class="lead reveal in">Based in <b>Sadiqabad, Punjab, Pakistan</b> — working with clients wherever the work is serious. The fastest route is a direct message.</p>
+   <div class="row in">
+    <a class="btn brass magnetic" href="https://www.facebook.com/rehan.ali.716" target="_blank" rel="noopener">Message on Facebook <span class="arr">→</span></a>
+    <button class="btn ghost magnetic" data-go="services">Review Services First <span class="arr">→</span></button>
+   </div>
+   <div class="infoRows in">
+    <div><small>Name</small><b>Rana Ali</b><span></span></div>
+    <div><small>Location</small><b>Sadiqabad · Punjab · Pakistan</b><span></span></div>
+    <div><small>Disciplines</small><b>Websites · Automation · Design · Video</b><span></span></div>
+    <div><small>Fiverr</small><b>ranaali_urdu</b><button class="copyBtn" data-copy="ranaali_urdu">Copy</button></div>
+    <div><small>Local Time</small><b><span id="clock2">--:--</span> — Sadiqabad</b><span></span></div>
+   </div>
+  </div>
+ </section>
+</div>
+</main>
+
+<footer>
+ <div class="fbig" aria-hidden="true">RANA ALI</div>
+ <div class="wrap">
+  <div class="fbrand">RANA <span>ALI</span></div>
+  <p>Sadiqabad · Punjab · Pakistan</p>
+  <p>Websites · Automation · Design · Systems</p>
+  <button id="toTop" aria-label="Back to top">↑</button>
+ </div>
+</footer>
+
+<div id="light" role="dialog" aria-label="Portrait viewer">
+ <div class="count" id="lightCount">01 / 06</div>
+ <button class="x" id="lightX" aria-label="Close">✕</button>
+ <button class="navB prev" id="lightPrev" aria-label="Previous portrait">←</button>
+ <img id="lightImg" src="img-6435ca77d96b.webp" alt="Rana Ali, full-size portrait">
+ <button class="navB next" id="lightNext" aria-label="Next portrait">→</button>
+ <figcaption id="lightCap"></figcaption>
+</div>
+<div id="toast" role="status">Copied</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* ---------- data ---------- */
+var SKILLS=[
+["Web Development","Websites with Authority","Complete multi-page websites — <b>Home, About, Products, Services and Contact as dedicated pages</b>, never one long scroll. Every page is composed like a room in a well-built house: a clear purpose, a strong entrance, and nothing out of place.",
+["Multi-page architecture with decisive navigation","Responsive layouts engineered for phone first","Typography, spacing and motion with restraint","Search-ready structure, titles and descriptions","Fast loading and clean, maintainable code"]],
+["WhatsApp Automation","Conversations That Convert","WhatsApp systems that <b>greet, catalogue, take the order and confirm it</b> — in the customer's own language. The counter stays open around the clock, and every enquiry is answered with the same courtesy.",
+["Catalogue browsing inside the chat","Guided ordering with clear confirmation","Instant replies to common questions","Urdu-first conversation design","Order details delivered ready to act on"]],
+["Commerce & Accounts","Stores, Billing & Stock","Online stores and point-of-sale systems where <b>products, prices, stock, billing and customer credit</b> stay in exact agreement. Built for the way real shops run — fast at the counter, clear in the ledger.",
+["Product catalogues with rates and availability","Billing, receipts and daily totals","Stock tracking with low-stock awareness","Customer credit and payment records","Owner reporting at a glance"]],
+["Brand & Graphic Design","Identity People Remember","Logos, posters, packaging and social creative composed with <b>hierarchy, contrast and discipline</b>. The message is readable in a second; the impression lasts considerably longer.",
+["Logo and complete brand identity","Posters, flex and print-ready artwork","Social media creative systems","Urdu and English typography handled correctly","Consistent colour and layout across every piece"]],
+["Video & Motion","Film That Sells the Story","Short-form advertising and presentation video with <b>a hook in the first seconds, a clear offer, and a finish that looks produced</b> — vertical for social platforms, polished for every screen.",
+["Vertical video advertisements, 9:16","Script, voice and pacing directed together","On-screen text that reinforces the offer","Product and brand presentation films","Delivered ready to publish"]],
+["Urdu Language & Content","Words in the Customer's Voice","Urdu and Roman Urdu content written the way people actually speak — <b>website copy, product descriptions, announcements and campaign text</b> that a local customer reads once and understands completely.",
+["Website and catalogue copy in Urdu","Roman Urdu for chat and social platforms","Correct spelling, checked character by character","Offers and announcements with clarity","English versions held to the same standard"]],
+["3D, Layers & Motion","Dimension in Every Detail","Identity and interface built with <b>real depth — extruded logos, inline and outline lettering, layered shadows, glass surfaces and pointer-reactive motion</b>. Dimension is engineered, not decorated: every layer has a position, a light source and a purpose.",
+["3D and layered logo systems, rotating presentations","Inline, outline and echo typography","Stacked cards, offset shadows and glass layers","Parallax, tilt, glare and cinematic transitions","Depth that stays fast and exact on every phone"]]
+];
+var INDEX=[
+["Websites","Multi-page business and personal websites, landing pages, portfolios."],
+["WhatsApp Systems","Catalogues, ordering, automated replies, customer conversation flows."],
+["Commerce & POS","Online stores, billing, stock, credit ledgers, owner reports."],
+["Brand Design","Identity, posters, print artwork, social creative."],
+["Video","Vertical advertisements, presentation films, motion graphics."],
+["Urdu Content","Copywriting, localisation, announcements, campaign text."],
+["3D & Motion","Layered logos, inline and outline type, parallax, tilt, transitions."]
+];
+var SERVICES=[
+["Business Website","A complete multi-page website that presents a business with authority and turns visitors into enquiries.",["Home, About, Products, Services, Contact","Phone-first responsive design","Search-ready structure","WhatsApp contact built in"]],
+["Online Store","A catalogue storefront with clear rates, availability and an ordering flow customers complete without help.",["Product catalogue with categories","Cart and order confirmation","WhatsApp order delivery","Advance ordering for unavailable items"]],
+["WhatsApp Automation","A chat system that answers, shows the catalogue and records the order — day and night, in Urdu.",["Instant greeting and menu","Catalogue inside the chat","Guided ordering flow","Common questions answered"]],
+["Billing & Stock System","Point-of-sale, inventory and customer credit in one exact system, designed for daily shop use.",["Fast billing and receipts","Stock and low-stock tracking","Credit and payment ledger","Daily and monthly reports"]],
+["Brand & Design","Identity and artwork with a consistent, recognisable finish across print and social platforms.",["Logo and identity system","Posters and print artwork","Social media creative","Urdu typography, correct throughout"]],
+["Video Advertising","Short vertical films that open with a hook, state the offer clearly and close with a reason to act.",["9:16 vertical format","Script and voice direction","On-screen offer text","Ready to publish"]],
+["3D, Layers & Motion","Dimensional identity and interface work — extruded logos, inline and outline lettering, layered glass and shadow systems, and pointer-reactive motion that gives a brand physical presence on every screen.",["3D and layered logo systems","Inline, outline and echo typography","Parallax, tilt, glare and transitions","Depth engineered to stay fast on phones"]]
+];
+var STEPS=[
+["Stage One","Understand","The business, the customer and the goal are established first. <b>What is being sold, to whom, and what action the visitor must take</b> — every later decision answers to these three facts."],
+["Stage Two","Structure","Pages, catalogue, ordering flow and accounts are mapped before any design begins. <b>Navigation, categories and records</b> are arranged so a first-time customer never has to guess."],
+["Stage Three","Design","Typography, colour, imagery and motion are composed as one system. <b>The result reads clearly, loads quickly and carries a recognisable identity</b> on every screen size."],
+["Stage Four","Build & Test","Everything is built, then tested the way a customer will use it — <b>on a phone, on a slow connection, through the complete order and billing flow</b>. Faults are corrected before delivery, not after."],
+["Stage Five","Deliver & Support","The finished work is handed over ready to use, with its operation explained plainly. <b>Questions after delivery are answered with the same care</b> as the work itself."]
+];
+var FAQ=[
+["What does a complete website include?","Dedicated pages for <b>Home, About, Products, Services and Contact</b> — each composed for its purpose, fully responsive, with WhatsApp contact and search-ready structure included as standard.",["Multi-page structure, never one long scroll","Phone, tablet and desktop layouts","Contact and ordering routes built in"]],
+["Can customers order through WhatsApp?","Yes. The catalogue, the order and the confirmation can all live inside the conversation, <b>in Urdu, in the customer's own words</b> — with complete order details delivered ready to act on.",["Catalogue browsing in chat","Guided ordering and confirmation","Instant answers to common questions"]],
+["Is billing and stock handled accurately?","Billing, stock and customer credit are built as <b>one reconciling system</b> — every sale adjusts stock, every payment adjusts the ledger, and daily totals agree with both.",["Billing with receipts and daily totals","Stock tracking with low-stock alerts","Credit and payment records"]],
+["Which languages is the work delivered in?","<b>Urdu, Roman Urdu and English</b> — chosen by audience, written correctly in each, and checked character by character where spelling carries the reputation.",["Urdu for formal presentation","Roman Urdu for chat and social","English for wider reach"]]
+];
+var GAL=[
+["img-6435ca77d96b.webp","The Executive","City lights, black suit","presence","g1"],
+["img-2f4534e908d9.webp","Golden Hour","Evening light","portrait","g2"],
+["img-203d2c4d4105.webp","The Creator","Design, code, direction","presence","g3"],
+["img-c1d80f59419d.webp","The Halo","Golden circle","portrait","g4"],
+["img-1023bbc269e1.webp","The Poster","Black coat, golden light","portrait","g5"],
+["img-8cc9d91dbdde.webp","The Skyline","Vision and direction","presence","g6"]
+];
+function pad(n){return (n<10?"0":"")+n}
+
+/* marquee */
+(function(){
+ var words=["WEBSITES","WHATSAPP AUTOMATION","E-COMMERCE","BILLING & STOCK","BRAND DESIGN","VIDEO","URDU CONTENT","3D & LAYERS"];
+ var html=words.map(function(w){return "<span>"+w+" <i>◆</i></span>"}).join("");
+ $("#marq1").innerHTML=html+html;
+ var words2=["PRECISION","PRESENCE","PERFORMANCE","STRUCTURE","DISCIPLINE","FINISH"];
+ var html2=words2.map(function(w){return "<span>"+w+" ◆</span>"}).join("");
+ $("#marq2").innerHTML=html2+html2+html2;
+})();
+
+/* expertise + faq accordions */
+function accordion(el,items,labelFn){
+ el.innerHTML=items.map(function(it,i){
+  return '<div class="skillRow'+(i===0?' open':'')+'"><span class="wash"></span><span class="ghostNo" aria-hidden="true">'+pad(i+1)+'</span>'+
+  '<button class="skillHead" aria-expanded="'+(i===0)+'"><span class="n">'+pad(i+1)+'</span><span><span class="kind">'+labelFn(it,i)+'</span><h3>'+it.title+'</h3></span><span class="plus">+</span></button>'+
+  '<div class="skillBody"><div class="inner"><span></span><p>'+it.body+'</p><ul>'+it.list.map(function(li){return "<li>"+li+"</li>"}).join("")+'</ul></div></div></div>';
+ }).join("");
+ $$(".skillRow",el).forEach(function(row){
+  var body=$(".skillBody",row),head=$(".skillHead",row);
+  if(row.classList.contains("open"))body.style.maxHeight=body.scrollHeight+"px";
+  head.addEventListener("click",function(){
+   var open=row.classList.contains("open");
+   $$(".skillRow",el).forEach(function(r){r.classList.remove("open");$(".skillBody",r).style.maxHeight="0px";$(".skillHead",r).setAttribute("aria-expanded","false")});
+   if(!open){row.classList.add("open");body.style.maxHeight=body.scrollHeight+"px";head.setAttribute("aria-expanded","true")}
+  });
+ });
+}
+accordion($("#skillList"),SKILLS.map(function(s){return{title:s[1],body:s[2],list:s[3]}}),function(s,i){return SKILLS[i][0]});
+accordion($("#faqList"),FAQ.map(function(f){return{title:f[0],body:f[1],list:f[2]}}),function(f,i){return "Question "+(i+1)});
+
+/* capability index */
+$("#indexTable").innerHTML=INDEX.map(function(r,i){
+ return '<div class="indexRow reveal"><span class="in2">'+pad(i+1)+'</span><h3>'+r[0]+'</h3><p>'+r[1]+'</p><span class="lvl">Core</span></div>';
+}).join("");
+
+/* services */
+$("#svcGrid").innerHTML=SERVICES.map(function(s,i){
+ return '<article class="svc tilt3d reveal'+(i===SERVICES.length-1?' wide':'')+'"><div class="sno">'+pad(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p><ul>'+s[2].map(function(li){return "<li>"+li+"</li>"}).join("")+'</ul></article>';
+}).join("");
+
+/* process */
+$("#steps").innerHTML=STEPS.map(function(s,i){
+ return '<div class="step reveal"><div class="snum">'+pad(i+1)+'</div><h3><small>'+s[0]+'</small>'+s[1]+'</h3><p>'+s[2]+'</p></div>';
+}).join("");
+
+/* gallery */
+$("#gal").innerHTML=GAL.map(function(g,i){
+ return '<figure class="'+g[4]+' tilt3d" data-cat="'+g[3]+'" data-i="'+i+'" tabindex="0" role="button" aria-label="View '+g[1]+' full size"><img src="'+g[0]+'" alt="Rana Ali — '+g[1]+', '+g[2]+'"><figcaption><span><b>'+g[1]+'</b><span>'+g[2]+'</span></span><span class="idx">'+pad(i+1)+' / '+pad(GAL.length)+'</span></figcaption></figure>';
+}).join("");
+$$(".filters button").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  $$(".filters button").forEach(function(b){b.classList.remove("on")});btn.classList.add("on");
+  var f=btn.getAttribute("data-filter");
+  $$("#gal figure").forEach(function(fig){fig.classList.toggle("hide",f!=="all"&&fig.getAttribute("data-cat")!==f)});
+ });
+});
+
+/* lightbox */
+var light=$("#light"),li=0;
+function showLight(i){
+ li=(i+GAL.length)%GAL.length;
+ var img=$("#lightImg");img.src=GAL[li][0];img.alt="Rana Ali — "+GAL[li][1];
+ $("#lightCap").textContent=GAL[li][1]+" — "+GAL[li][2];
+ $("#lightCount").textContent=pad(li+1)+" / "+pad(GAL.length);
+ img.style.animation="none";void img.offsetWidth;img.style.animation="";
+}
+function openLight(i){showLight(i);light.classList.add("on");document.body.style.overflow="hidden"}
+function closeLight(){light.classList.remove("on");document.body.style.overflow=""}
+$$("#gal figure").forEach(function(fig){
+ fig.addEventListener("click",function(){openLight(+fig.getAttribute("data-i"))});
+ fig.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openLight(+fig.getAttribute("data-i"))}});
+});
+$("#lightX").addEventListener("click",closeLight);
+$("#lightPrev").addEventListener("click",function(){showLight(li-1)});
+$("#lightNext").addEventListener("click",function(){showLight(li+1)});
+light.addEventListener("click",function(e){if(e.target===light)closeLight()});
+document.addEventListener("keydown",function(e){
+ if(!light.classList.contains("on"))return;
+ if(e.key==="Escape")closeLight();
+ if(e.key==="ArrowLeft")showLight(li-1);
+ if(e.key==="ArrowRight")showLight(li+1);
+});
+
+/* profile chapters */
+var storyImg=$("#storyImg"),storyPhoto=$("#storyPhoto"),storyCap=$("#storyCap");
+$$(".chapBtn").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  if(btn.classList.contains("on"))return;
+  $$(".chapBtn").forEach(function(b){b.classList.remove("on")});btn.classList.add("on");
+  storyImg.classList.add("swap");
+  setTimeout(function(){storyPhoto.src=btn.getAttribute("data-img");storyCap.textContent=btn.getAttribute("data-cap");storyImg.classList.remove("swap")},reduced?0:320);
+ });
+});
+
+/* navigation + wipe */
+var current="home",busy=false;
+var header=$("#header"),menu=$("#menu"),burger=$("#burger");
+function syncHeader(){header.classList.toggle("solid",window.scrollY>40||current!=="home"||menu.classList.contains("open"))}
+function go(page){
+ if(page===current||busy){closeMenu();window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});return}
+ busy=true;closeMenu();
+ var wipe=$("#wipe");$("#wname").innerHTML=page.toUpperCase()+"<em>.</em>";
+ wipe.classList.remove("out");wipe.classList.add("go");
+ setTimeout(function(){
+  $$(".page").forEach(function(p){p.classList.remove("on")});
+  $("#page-"+page).classList.add("on");current=page;
+  $$("[data-go]").forEach(function(b){if(b.closest("nav")||b.closest("#menu"))b.classList.toggle("on",b.getAttribute("data-go")===page)});
+  window.scrollTo(0,0);syncHeader();observeReveals();
+  $$("#page-"+page+" .skillRow.open .skillBody").forEach(function(b){b.style.maxHeight=b.scrollHeight+"px"});
+  wipe.classList.remove("go");wipe.classList.add("out");
+  setTimeout(function(){wipe.classList.remove("out");busy=false},reduced?50:950);
+ },reduced?50:780);
+}
+$$("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"))})});
+function closeMenu(){menu.classList.remove("open");burger.classList.remove("open");burger.setAttribute("aria-expanded","false");setTimeout(function(){if(!menu.classList.contains("open"))menu.hidden=true},850);syncHeader()}
+burger.addEventListener("click",function(){
+ var open=menu.classList.contains("open");
+ if(open){closeMenu();return}
+ menu.hidden=false;requestAnimationFrame(function(){menu.classList.add("open")});
+ burger.classList.add("open");burger.setAttribute("aria-expanded","true");syncHeader();
+});
+$("#toTop").addEventListener("click",function(){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"})});
+
+/* reveal on scroll */
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+},{threshold:.05,rootMargin:"0px 0px 18% 0px"}):null;
+function observeReveals(){
+ $$(".page.on .reveal:not(.in)").forEach(function(el){if(io)io.observe(el);else el.classList.add("in")});
+ /* safety: nothing stays invisible if the observer never fires */
+ setTimeout(function(){$$(".page.on .reveal:not(.in)").forEach(function(el){el.classList.add("in")})},1400);
+}
+
+/* counters */
+$$("[data-count]").forEach(function(el){
+ var target=+el.getAttribute("data-count");if(reduced){el.textContent=target;return}
+ var t0=null;
+ function tick(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)}
+ requestAnimationFrame(tick);
+});
+
+/* clock (Sadiqabad) */
+function clock(){
+ try{
+  var s=new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Karachi"});
+  $("#clock").textContent=s;$("#clock2").textContent=s;
+ }catch(e){}
+}
+clock();setInterval(clock,30000);
+
+/* copy + toast */
+var toast=$("#toast"),toastT=null;
+function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove("show")},2200)}
+$$("[data-copy]").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  var v=btn.getAttribute("data-copy");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){showToast("Copied — "+v)},function(){showToast(v)})}
+  else showToast(v);
+ });
+});
+
+/* scroll: progress, header, parallax */
+var progress=$("#progress");
+function onScroll(){
+ var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+ progress.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+ syncHeader();
+ if(!reduced)$$("[data-parallax]").forEach(function(el){
+  var r=el.parentElement.getBoundingClientRect();
+  if(r.bottom>0&&r.top<innerHeight)el.style.transform="translateY("+((r.top+r.height/2-innerHeight/2)*-.08)+"px)";
+ });
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("resize",onScroll);
+
+/* cursor + hero parallax layers */
+if(fine&&!reduced){
+ var cur=$("#cursor"),cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+ document.addEventListener("mousemove",function(e){
+  tx=e.clientX;ty=e.clientY;cur.style.opacity="1";
+  var hero=$("#hero");
+  if(hero&&current==="home"){
+   hero.style.setProperty("--hx",((e.clientX/innerWidth)-.5).toFixed(3));
+   hero.style.setProperty("--hy",((e.clientY/innerHeight)-.5).toFixed(3));
+  }
+ });
+ (function loop(){cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;cur.style.left=cx+"px";cur.style.top=cy+"px";requestAnimationFrame(loop)})();
+ $$("button,a,figure").forEach(function(el){
+  el.addEventListener("mouseenter",function(){cur.classList.add("big")});
+  el.addEventListener("mouseleave",function(){cur.classList.remove("big")});
+ });
+}
+
+/* 3D tilt + glare */
+if(fine&&!reduced){
+ $$(".tilt3d").forEach(function(el){
+  el.addEventListener("mousemove",function(e){
+   var r=el.getBoundingClientRect();
+   var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   el.style.setProperty("--mx",(x*100)+"%");el.style.setProperty("--my",(y*100)+"%");
+   el.style.transform="perspective(1100px) rotateY("+((x-.5)*11)+"deg) rotateX("+((.5-y)*11)+"deg) translateZ(6px)";
+  });
+  el.addEventListener("mouseleave",function(){el.style.transform=""});
+ });
+ /* magnetic buttons */
+ $$(".magnetic").forEach(function(el){
+  el.addEventListener("mousemove",function(e){
+   var r=el.getBoundingClientRect();
+   el.style.transform="translate("+((e.clientX-r.left-r.width/2)*.18)+"px,"+((e.clientY-r.top-r.height/2)*.28)+"px)";
+  });
+  el.addEventListener("mouseleave",function(){el.style.transform=""});
+ });
+}
+
+/* three.js hero dimension — brass wireframe forms + particles */
+(function(){
+ var host=$("#gl3d");
+ if(!host||reduced||typeof THREE==="undefined")return;
+ try{
+  var renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  host.appendChild(renderer.domElement);
+  var scene=new THREE.Scene();
+  var cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=14;
+  var brass=new THREE.MeshBasicMaterial({color:0xd9b878,wireframe:true,transparent:true,opacity:.34});
+  var wine=new THREE.MeshBasicMaterial({color:0x9a3a3e,wireframe:true,transparent:true,opacity:.4});
+  var torus=new THREE.Mesh(new THREE.TorusGeometry(3.4,.9,14,42),brass);
+  torus.position.set(6.4,1.2,-2);scene.add(torus);
+  var ico=new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,0),wine);
+  ico.position.set(-7.2,-1.6,-1);scene.add(ico);
+  var cube=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.5,1.5),brass);
+  cube.position.set(3.2,-3.4,0);scene.add(cube);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(5.6,.05,8,90),brass);
+  ring.position.set(6.4,1.2,-3);ring.rotation.x=1.2;scene.add(ring);
+  var N=420,pos=new Float32Array(N*3);
+  for(var i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=(Math.random()-.5)*16;pos[i*3+2]=(Math.random()-.5)*8-2}
+  var geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0xe9d3a1,size:.055,transparent:true,opacity:.75}));
+  scene.add(pts);
+  var mx=0,my=0;
+  document.addEventListener("mousemove",function(e){mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+  function size(){var w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  size();window.addEventListener("resize",size);
+  var t=0;
+  (function anim(){
+   requestAnimationFrame(anim);
+   if(current!=="home")return;
+   t+=.008;
+   torus.rotation.x=t*.7;torus.rotation.y=t*.9;torus.position.y=1.2+Math.sin(t*1.4)*.35;
+   ico.rotation.x=t*.9;ico.rotation.y=t*1.1;ico.position.y=-1.6+Math.cos(t*1.2)*.3;
+   cube.rotation.x=t*1.2;cube.rotation.y=t*.8;cube.position.y=-3.4+Math.sin(t*1.7)*.28;
+   ring.rotation.z=t*.35;pts.rotation.y=t*.06;
+   cam.position.x+=(mx*2.2-cam.position.x)*.04;
+   cam.position.y+=(-my*1.4-cam.position.y)*.04;
+   cam.lookAt(0,0,0);
+   renderer.render(scene,cam);
+  })();
+ }catch(e){}
+})();
+
+/* loader */
+(function(){
+ var loader=$("#loader"),fill=$("#lfill"),num=$("#lnum"),p=0;
+ if(reduced){loader.classList.add("done");observeReveals();onScroll();return}
+ var iv=setInterval(function(){
+  p=Math.min(p+Math.random()*16+6,100);
+  fill.style.width=p+"%";num.textContent=Math.floor(p);
+  if(p>=100){clearInterval(iv);setTimeout(function(){loader.classList.add("done");observeReveals();onScroll()},260)}
+ },130);
+ setTimeout(function(){loader.classList.add("done")},3600);
+})();
+observeReveals();onScroll();syncHeader();
+})();
+</script>
+<footer style="text-align:center;padding:24px;font-size:14px">Rana Ali · Rana Usman Ali · Rana Muhammad Usman Ali — Sadiqabad, Punjab, Pakistan</footer></body>
 </html>
